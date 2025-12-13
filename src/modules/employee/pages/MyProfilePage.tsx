@@ -84,13 +84,7 @@ export default function MyProfilePage() {
     },
   });
 
-  const normalizeUrl = (url?: string | null) => {
-    if (!url) return undefined;
-    if (url.startsWith('http://') || url.startsWith('https://')) return url;
-    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
-    const cleaned = url.startsWith('/') ? url : `/${url}`;
-    return `${apiBaseUrl}${cleaned}`;
-  };
+  const normalizeUrl = normalizeImageUrl;
 
   const OverviewCards = ({ employeeId }: { employeeId: string }) => {
     const now = new Date();

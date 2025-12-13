@@ -16,6 +16,7 @@ import {
   updateMyNotificationPreferences,
 } from '../../employees/api';
 import { updateEmployeeById } from '../../employees/api';
+import { normalizeImageUrl } from '../../../shared/utils/imageUrl.js';
 
 export default function AdminProfilePage() {
   const { currentUser, refetchUser } = useAuth();
@@ -139,13 +140,7 @@ export default function AdminProfilePage() {
     return (me.email?.[0] || 'A').toUpperCase();
   }, [me]);
 
-  const normalizeUrl = (url?: string | null) => {
-    if (!url) return undefined;
-    if (url.startsWith('http')) return url;
-    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
-    const cleaned = url.startsWith('/') ? url : `/${url}`;
-    return `${apiBaseUrl}${cleaned}`;
-  };
+  const normalizeUrl = normalizeImageUrl;
 
   if (isLoading) {
     return (

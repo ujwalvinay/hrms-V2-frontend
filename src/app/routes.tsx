@@ -57,7 +57,10 @@ function AdminDashboard() {
   );
 }
 
-export const router = createBrowserRouter([
+// Export a function to create the router instead of creating it at module level
+// This ensures providers are available when components are rendered
+export function createRouter() {
+  return createBrowserRouter([
   {
     path: '/login',
     element: <AuthLayout />,
@@ -245,4 +248,9 @@ export const router = createBrowserRouter([
       </div>
     ),
   },
-]);
+  ]);
+}
+
+// For backward compatibility, export a default router instance
+// But prefer using createRouter() in App.tsx
+export const router = createRouter();

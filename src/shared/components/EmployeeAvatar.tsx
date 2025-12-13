@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import clsx from 'clsx';
+import { normalizeImageUrl } from '../utils/imageUrl.js';
 
 type Size = 'sm' | 'md' | 'lg';
 
@@ -29,10 +30,7 @@ export function EmployeeAvatar({ name, profilePhotoUrl, size = 'sm', className }
 
   const normalizedUrl = useMemo(() => {
     if (!profilePhotoUrl || imgError) return undefined;
-    if (profilePhotoUrl.startsWith('http')) return profilePhotoUrl;
-    const base = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
-    const cleaned = profilePhotoUrl.startsWith('/') ? profilePhotoUrl : `/${profilePhotoUrl}`;
-    return `${base}${cleaned}`;
+    return normalizeImageUrl(profilePhotoUrl);
   }, [profilePhotoUrl, imgError]);
 
   if (normalizedUrl) {

@@ -11,6 +11,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { clsx } from 'clsx';
 import { Modal } from './Modal';
 import { StatusBadge } from './StatusBadge';
+import { normalizeImageUrl } from '../utils/imageUrl.js';
 
 type NotificationItem = {
   _id: string;
@@ -279,27 +280,11 @@ export function Topbar({
     retry: false,
   });
 
-  // Normalize logo URL - ensure it uses the correct API base URL
-  let companyLogo = companySettings?.logoUrl;
-  if (companyLogo) {
-    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
-    // If URL contains localhost:3000, replace with API base URL (handles different ports)
-    if (companyLogo.includes('localhost:3000')) {
-      companyLogo = companyLogo.replace(/http:\/\/localhost:3000/g, apiBaseUrl);
-    } else if (!companyLogo.startsWith('http')) {
-      // If it's a relative path, make it absolute
-      companyLogo = `${apiBaseUrl}${companyLogo.startsWith('/') ? '' : '/'}${companyLogo}`;
-    }
-  }
+  // Normalize logo URL using the utility function
+  const companyLogo = normalizeImageUrl(companySettings?.logoUrl);
   const companyName = companySettings?.companyName || 'PeopleFlow Employee Directory';
 
-  const normalizeUrl = (url?: string | null) => {
-    if (!url) return undefined;
-    if (url.startsWith('http://') || url.startsWith('https://')) return url;
-    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
-    const cleaned = url.startsWith('/') ? url : `/${url}`;
-    return `${apiBaseUrl}${cleaned}`;
-  };
+  const normalizeUrl = normalizeImageUrl;
 
   return (
     <header

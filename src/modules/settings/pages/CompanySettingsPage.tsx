@@ -206,15 +206,8 @@ export default function CompanySettingsPage() {
                             });
                             const data = await response.json();
                             if (data.success && data.data?.logoUrl) {
-                              let logoUrl = data.data.logoUrl;
-                              
-                              // Normalize URL to use correct API base URL
-                              const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
-                              if (logoUrl.includes('localhost:3000')) {
-                                logoUrl = logoUrl.replace(/http:\/\/localhost:3000/g, apiBaseUrl);
-                              } else if (!logoUrl.startsWith('http')) {
-                                logoUrl = `${apiBaseUrl}${logoUrl.startsWith('/') ? '' : '/'}${logoUrl}`;
-                              }
+                              // Backend now returns relative paths, normalizeImageUrl will handle it
+                              const logoUrl = data.data.logoUrl;
                               
                               // Update form state
                               handleChange('logoUrl', logoUrl);
