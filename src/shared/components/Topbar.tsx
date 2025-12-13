@@ -11,7 +11,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { clsx } from 'clsx';
 import { Modal } from './Modal';
 import { StatusBadge } from './StatusBadge';
-import { normalizeImageUrl } from '../utils/imageUrl.js';
+import { normalizeImageUrl } from '../utils/imageUrl';
 
 type NotificationItem = {
   _id: string;

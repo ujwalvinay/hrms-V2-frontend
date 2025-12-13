@@ -16,7 +16,7 @@ import {
   updateMyNotificationPreferences,
 } from '../../employees/api';
 import { updateEmployeeById } from '../../employees/api';
-import { normalizeImageUrl } from '../../../shared/utils/imageUrl.js';
+import { normalizeImageUrl } from '../../../shared/utils/imageUrl';
 
 export default function AdminProfilePage() {
   const { currentUser, refetchUser } = useAuth();

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import clsx from 'clsx';
-import { normalizeImageUrl } from '../utils/imageUrl.js';
+import { normalizeImageUrl } from '../utils/imageUrl';
 
 type Size = 'sm' | 'md' | 'lg';
 
