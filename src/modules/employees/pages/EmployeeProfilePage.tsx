@@ -96,6 +96,7 @@ export function EmployeeProfilePage() {
   };
 
   const openEdit = () => {
+    if (!employee) return;
     setEditForm({
       firstName: employee.firstName,
       lastName: employee.lastName,
@@ -118,6 +119,7 @@ export function EmployeeProfilePage() {
   };
 
   const handleResetPassword = async () => {
+    if (!employee) return;
     if (!employee.userId || typeof employee.userId !== 'object' || !(employee.userId as any)._id) {
       window.alert('No linked user account to reset.');
       return;

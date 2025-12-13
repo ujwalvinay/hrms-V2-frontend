@@ -563,7 +563,7 @@ export function PayrollRunPage() {
                     {processMutation.isPending ? 'Processing...' : run.status === 'processed' ? 'Reprocess' : 'Process Run'}
                   </button>
                 )}
-                {run.status === 'processed' && run.status !== 'locked' && (
+                {run.status === 'processed' && (
                   <button
                     onClick={handleLockRun}
                     disabled={lockMutation.isPending}

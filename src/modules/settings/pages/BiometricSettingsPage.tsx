@@ -157,9 +157,12 @@ export default function BiometricSettingsPage() {
     const submitData = {
       ...formData,
       connectionConfig:
-        formData.connectionConfig?.trim() &&
+        typeof formData.connectionConfig === 'string' &&
+        formData.connectionConfig.trim() &&
         (formData.connectionConfig.startsWith('{') || formData.connectionConfig.startsWith('['))
           ? JSON.parse(formData.connectionConfig)
+          : typeof formData.connectionConfig === 'string'
+          ? formData.connectionConfig
           : formData.connectionConfig,
     };
 
@@ -397,7 +400,7 @@ export default function BiometricSettingsPage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Connection config (JSON)</label>
             <textarea
-              value={formData.connectionConfig || ''}
+              value={typeof formData.connectionConfig === 'string' ? formData.connectionConfig : JSON.stringify(formData.connectionConfig || {}, null, 2)}
               onChange={(e) => setFormData((prev) => ({ ...prev, connectionConfig: e.target.value }))}
               rows={6}
               placeholder='{"username": "admin", "password": "password123"}'

@@ -188,10 +188,10 @@ export default function ReviewDetailPage() {
             <InfoCard title="Employee & Cycle Information">
               <KeyValueList
                 items={[
-                  { key: 'Employee', value: getEmployeeName(review) },
-                  { key: 'Cycle', value: getCycleName(review) },
-                  { key: 'Status', value: review.status.replace('-', ' ').charAt(0).toUpperCase() + review.status.replace('-', ' ').slice(1) },
-                  { key: 'Overall Rating', value: review.overallRating ? `${review.overallRating}/10` : 'Not rated' },
+                  { label: 'Employee', value: getEmployeeName(review) },
+                  { label: 'Cycle', value: getCycleName(review) },
+                  { label: 'Status', value: review.status.replace('-', ' ').charAt(0).toUpperCase() + review.status.replace('-', ' ').slice(1) },
+                  { label: 'Overall Rating', value: review.overallRating ? `${review.overallRating}/10` : 'Not rated' },
                 ]}
               />
             </InfoCard>
@@ -241,10 +241,10 @@ export default function ReviewDetailPage() {
             <InfoCard title="Review Timeline">
               <KeyValueList
                 items={[
-                  { key: 'Created', value: formatDate(review.createdAt) },
-                  { key: 'Self Review Submitted', value: formatDate(review.selfSubmittedAt) },
-                  { key: 'Manager Review Submitted', value: formatDate(review.managerSubmittedAt) },
-                  { key: 'Finalized', value: formatDate(review.finalizedAt) },
+                  { label: 'Created', value: formatDate(review.createdAt) },
+                  { label: 'Self Review Submitted', value: formatDate(review.selfSubmittedAt) },
+                  { label: 'Manager Review Submitted', value: formatDate(review.managerSubmittedAt) },
+                  { label: 'Finalized', value: formatDate(review.finalizedAt) },
                 ]}
               />
             </InfoCard>

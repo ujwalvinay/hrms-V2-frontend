@@ -81,12 +81,12 @@ export default function MyPayslipDetailPage() {
           <InfoCard title="Employee Details">
             <KeyValueList
               items={[
-                { key: 'Employee', value: `${employeeName} - ${employeeCode}` },
-                { key: 'Pay Period', value: `${formatDate(payslip.periodStart)} - ${formatDate(payslip.periodEnd)}` },
-                { key: 'Pay Month', value: formatMonth(payslip.payMonth) },
-                { key: 'Payable Days', value: `${payslip.payableDays} days` },
+                { label: 'Employee', value: `${employeeName} - ${employeeCode}` },
+                { label: 'Pay Period', value: `${formatDate(payslip.periodStart)} - ${formatDate(payslip.periodEnd)}` },
+                { label: 'Pay Month', value: formatMonth(payslip.payMonth) },
+                { label: 'Payable Days', value: `${payslip.payableDays} days` },
                 {
-                  key: 'Status',
+                  label: 'Status',
                   value: (
                     <StatusBadge
                       status={payslip.status}
@@ -210,17 +210,17 @@ export default function MyPayslipDetailPage() {
               <KeyValueList
                 items={[
                   {
-                    key: 'Payment Mode',
+                    label: 'Payment Mode',
                     value: payslip.paymentMode.replace('-', ' ').replace(/\b\w/g, (l) => l.toUpperCase()),
                   },
-                  { key: 'Bank', value: payslip.bankDetails.bankName || 'N/A' },
+                  { label: 'Bank', value: payslip.bankDetails.bankName || 'N/A' },
                   {
-                    key: 'Account Number',
+                    label: 'Account Number',
                     value: payslip.bankDetails.accountNumber
                       ? `****${payslip.bankDetails.accountNumber.slice(-4)}`
                       : 'N/A',
                   },
-                  { key: 'IFSC Code', value: payslip.bankDetails.ifscCode || 'N/A' },
+                  { label: 'IFSC Code', value: payslip.bankDetails.ifscCode || 'N/A' },
                 ]}
               />
             </InfoCard>

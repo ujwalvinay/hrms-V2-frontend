@@ -144,7 +144,7 @@ export default function AccessSettingsPage() {
       setEditingRole(role);
       setRoleForm({
         name: role.name,
-        description: role.description || '',
+        description: (role as any).description || '',
         permissionIds: role.permissions.map((p) => {
           // Find permission ID by module and action
           const perm = allPermissions?.find((ap) => ap.module === p.module && ap.action === p.action);

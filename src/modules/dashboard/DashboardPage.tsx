@@ -413,7 +413,7 @@ export default function DashboardPage() {
 
         {/* KPI Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-          <InfoCard className="bg-white">
+          <InfoCard title="" className="bg-white">
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
@@ -428,7 +428,7 @@ export default function DashboardPage() {
             </div>
           </InfoCard>
 
-          <InfoCard className="bg-white">
+          <InfoCard title="" className="bg-white">
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
@@ -443,7 +443,7 @@ export default function DashboardPage() {
             </div>
           </InfoCard>
 
-          <InfoCard className="bg-white">
+          <InfoCard title="" className="bg-white">
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
@@ -459,7 +459,7 @@ export default function DashboardPage() {
             </div>
           </InfoCard>
 
-          <InfoCard className="bg-white">
+          <InfoCard title="" className="bg-white">
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
@@ -475,7 +475,7 @@ export default function DashboardPage() {
             </div>
           </InfoCard>
 
-          <InfoCard className="bg-white">
+          <InfoCard title="" className="bg-white">
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
@@ -490,7 +490,7 @@ export default function DashboardPage() {
             </div>
           </InfoCard>
 
-          <InfoCard className="bg-white">
+          <InfoCard title="" className="bg-white">
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
@@ -561,7 +561,7 @@ export default function DashboardPage() {
                           <span className="text-xs text-gray-500">{formatTimeAgo(notif.timestamp)}</span>
                           <span className="text-xs text-gray-500">
                             {notif.category}
-                            {notif.count && ` • ${notif.count} items`}
+                            {(notif as any).count && ` • ${(notif as any).count} items`}
                           </span>
                         </div>
                       </div>

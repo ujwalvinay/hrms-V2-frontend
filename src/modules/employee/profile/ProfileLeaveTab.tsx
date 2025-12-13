@@ -61,9 +61,9 @@ export function ProfileLeaveTab({ employeeId }: Props) {
   const statusVariant = (status: LeaveRequest['status']) => {
     switch (status) {
       case 'approved':
-        return 'success';
+        return 'active';
       case 'rejected':
-        return 'danger';
+        return 'error';
       case 'cancelled':
         return 'warning';
       default:

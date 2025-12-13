@@ -16,6 +16,7 @@ import { ProfileLeaveTab } from '../profile/ProfileLeaveTab';
 import { ProfilePayrollTab } from '../profile/ProfilePayrollTab';
 import { ProfileAssetsTab } from '../profile/ProfileAssetsTab';
 import { ProfilePerformanceTab } from '../profile/ProfilePerformanceTab';
+import { normalizeImageUrl } from '../../../shared/utils/imageUrl';
 
 export default function MyProfilePage() {
   const { currentUser } = useAuth();

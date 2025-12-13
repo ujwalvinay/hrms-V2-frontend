@@ -371,15 +371,15 @@ export function AttendanceCorrectionRequestsPage() {
                       <KeyValueList
                         items={[
                           {
-                            key: 'Name',
+                            label: 'Name',
                             value: employee ? `${employee.firstName} ${employee.lastName}` : 'N/A',
                           },
                           {
-                            key: 'Employee Code',
+                            label: 'Employee Code',
                             value: employee?.employeeCode || 'N/A',
                           },
                           {
-                            key: 'Department',
+                            label: 'Department',
                             value:
                               employee?.department && typeof employee.department === 'object'
                                 ? employee.department.name
@@ -394,17 +394,17 @@ export function AttendanceCorrectionRequestsPage() {
                 <InfoCard title="Request Information">
                   <KeyValueList
                     items={[
-                      { key: 'Type', value: getRequestTypeLabel(selectedRequest.type) },
+                      { label: 'Type', value: getRequestTypeLabel(selectedRequest.type) },
                       {
-                        key: 'Date(s)',
+                        label: 'Date(s)',
                         value:
                           selectedRequest.startDate && selectedRequest.endDate
                             ? `${formatDate(selectedRequest.startDate)} - ${formatDate(selectedRequest.endDate)}`
                             : formatDate(selectedRequest.date),
                       },
-                      { key: 'Requested Status', value: selectedRequest.requestedStatus },
+                      { label: 'Requested Status', value: selectedRequest.requestedStatus },
                       {
-                        key: 'Status',
+                        label: 'Status',
                         value: (
                           <StatusBadge
                             status={selectedRequest.status.charAt(0).toUpperCase() + selectedRequest.status.slice(1)}
@@ -454,18 +454,18 @@ export function AttendanceCorrectionRequestsPage() {
                   <KeyValueList
                     items={[
                       {
-                        key: 'Approved By',
+                        label: 'Approved By',
                         value:
                           typeof selectedRequest.approvedBy === 'object'
                             ? selectedRequest.approvedBy.email
                             : 'N/A',
                       },
                       {
-                        key: 'Approved At',
+                        label: 'Approved At',
                         value: selectedRequest.approvedAt ? formatDateTime(selectedRequest.approvedAt) : 'N/A',
                       },
                       ...(selectedRequest.rejectionReason
-                        ? [{ key: 'Rejection Reason', value: selectedRequest.rejectionReason }]
+                        ? [{ label: 'Rejection Reason', value: selectedRequest.rejectionReason }]
                         : []),
                     ]}
                   />

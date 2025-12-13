@@ -834,11 +834,13 @@ export default function AssetsInventoryPage() {
                       </tr>
                     </thead>
                     <tbody className="bg-white divide-y divide-gray-200">
-                      {assetRequestsData.data.map((request: AssetRequest & { employeeId?: Employee | string }) => (
+                      {assetRequestsData.data.map((request: AssetRequest & { employeeId?: Employee | string }) => {
+                        const employee: Employee | null = typeof request.employeeId === 'object' && request.employeeId && 'firstName' in request.employeeId ? request.employeeId as Employee : null;
+                        return (
                         <tr key={request._id} className="hover:bg-gray-50">
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                            {typeof request.employeeId === 'object' && request.employeeId
-                              ? `${request.employeeId.firstName} ${request.employeeId.lastName}`
+                            {employee
+                              ? `${employee.firstName} ${employee.lastName}`
                               : 'Employee'}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
@@ -886,7 +888,8 @@ export default function AssetsInventoryPage() {
                             )}
                           </td>
                         </tr>
-                      ))}
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -1106,9 +1109,9 @@ export default function AssetsInventoryPage() {
               >
                 Edit Details
               </button>
-              {activeAssignment && typeof activeAssignment.employeeId === 'object' && (
+              {activeAssignment && typeof activeAssignment.employeeId === 'object' && activeAssignment.employeeId && (
                 <button
-                  onClick={() => navigate(`/admin/employees/${activeAssignment.employeeId._id}`)}
+                  onClick={() => navigate(`/admin/employees/${typeof activeAssignment.employeeId === 'object' && '_id' in activeAssignment.employeeId ? activeAssignment.employeeId._id : ''}`)}
                   className="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
                 >
                   View Employee
@@ -1523,9 +1526,10 @@ export default function AssetsInventoryPage() {
               <div className="bg-gray-50 p-3 rounded-md">
                 <p className="text-sm text-gray-600">
                   <span className="font-medium">Employee:</span>{' '}
-                  {typeof selectedRequest.employeeId === 'object' && selectedRequest.employeeId
-                    ? `${selectedRequest.employeeId.firstName} ${selectedRequest.employeeId.lastName}`
-                    : 'Employee'}
+                  {(() => {
+                    const emp: Employee | null = typeof selectedRequest.employeeId === 'object' && selectedRequest.employeeId && 'firstName' in selectedRequest.employeeId ? selectedRequest.employeeId as Employee : null;
+                    return emp ? `${emp.firstName} ${emp.lastName}` : 'Employee';
+                  })()}
                 </p>
                 <p className="text-sm text-gray-600 mt-1">
                   <span className="font-medium">Requested:</span> {selectedRequest.assetType || 'N/A'}
@@ -1622,9 +1626,10 @@ export default function AssetsInventoryPage() {
               <div className="bg-gray-50 p-3 rounded-md">
                 <p className="text-sm text-gray-600">
                   <span className="font-medium">Employee:</span>{' '}
-                  {typeof selectedRequest.employeeId === 'object' && selectedRequest.employeeId
-                    ? `${selectedRequest.employeeId.firstName} ${selectedRequest.employeeId.lastName}`
-                    : 'Employee'}
+                  {(() => {
+                    const emp: Employee | null = typeof selectedRequest.employeeId === 'object' && selectedRequest.employeeId && 'firstName' in selectedRequest.employeeId ? selectedRequest.employeeId as Employee : null;
+                    return emp ? `${emp.firstName} ${emp.lastName}` : 'Employee';
+                  })()}
                 </p>
                 <p className="text-sm text-gray-600 mt-1">
                   <span className="font-medium">Requested:</span> {selectedRequest.assetType || 'N/A'}

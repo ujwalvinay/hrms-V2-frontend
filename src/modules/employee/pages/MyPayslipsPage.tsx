@@ -30,6 +30,7 @@ export default function MyPayslipsPage() {
     data: employeeByEmail,
     isLoading: searchingByEmail,
     isError: searchError,
+    error: searchErrorObj,
   } = useQuery({
     queryKey: ['employee', 'self', 'payroll', 'by-email', userEmail],
     queryFn: () => fetchFirstEmployeeByEmail(userEmail),
@@ -102,7 +103,7 @@ export default function MyPayslipsPage() {
             <span>Looking up your employee record...</span>
           </div>
         ) : searchError ? (
-          <ErrorState message={(searchError as Error)?.message || 'Failed to find your employee record.'} />
+          <ErrorState message={(searchErrorObj as Error)?.message || 'Failed to find your employee record.'} />
         ) : (
           <ErrorState message="Your account is not linked to an employee record." />
         )}

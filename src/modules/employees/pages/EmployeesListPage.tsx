@@ -128,7 +128,7 @@ export function EmployeesListPage() {
   
   const formatStatusLabel = (status: Employee['status']) => {
     if (status === 'on-leave') return 'On leave';
-    if (status === 'on-notice' || status === 'resigned') return 'On notice';
+    if (status === 'resigned') return 'Resigned';
     return status.charAt(0).toUpperCase() + status.slice(1);
   };
 

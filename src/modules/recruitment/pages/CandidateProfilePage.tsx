@@ -368,10 +368,10 @@ function CandidateProfilePage() {
                 <InfoCard title="Personal & contact information">
                   <KeyValueList
                     items={[
-                      { key: 'Full name', value: `${candidate.firstName} ${candidate.lastName}` },
-                      { key: 'Email', value: candidate.email },
-                      { key: 'Phone', value: candidate.phone || 'N/A' },
-                      { key: 'Source', value: candidate.source.charAt(0).toUpperCase() + candidate.source.slice(1) },
+                      { label: 'Full name', value: `${candidate.firstName} ${candidate.lastName}` },
+                      { label: 'Email', value: candidate.email },
+                      { label: 'Phone', value: candidate.phone || 'N/A' },
+                      { label: 'Source', value: candidate.source.charAt(0).toUpperCase() + candidate.source.slice(1) },
                     ]}
                   />
                 </InfoCard>
@@ -381,13 +381,13 @@ function CandidateProfilePage() {
                   <KeyValueList
                     items={[
                       {
-                        key: 'Applied for',
+                        label: 'Applied for',
                         value: jobOpening ? `${jobOpening.title} (${jobOpening.code})` : 'N/A',
                       },
-                      { key: 'Source', value: candidate.source.charAt(0).toUpperCase() + candidate.source.slice(1) },
-                      { key: 'Applied on', value: formatDate(candidate.appliedDate) },
-                      { key: 'Current stage', value: formatStageName(candidate.currentStage) },
-                      { key: 'Status', value: candidate.status.charAt(0).toUpperCase() + candidate.status.slice(1) },
+                      { label: 'Source', value: candidate.source.charAt(0).toUpperCase() + candidate.source.slice(1) },
+                      { label: 'Applied on', value: formatDate(candidate.appliedDate) },
+                      { label: 'Current stage', value: formatStageName(candidate.currentStage) },
+                      { label: 'Status', value: candidate.status.charAt(0).toUpperCase() + candidate.status.slice(1) },
                     ]}
                   />
                 </InfoCard>

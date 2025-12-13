@@ -35,7 +35,7 @@ export function LeaveManagementPage() {
   });
 
   // Map tab to status filter for requests
-  const statusFilter = filters.status === 'all' ? undefined : filters.status;
+  const statusFilter = (filters.status as any) === 'all' ? undefined : filters.status;
 
   // Fetch leave types
   const { data: leaveTypes = [] } = useQuery<LeaveType[]>({
@@ -552,7 +552,7 @@ export function LeaveManagementPage() {
                   onClick={() => setFilters((prev) => ({ ...prev, status: undefined, page: 1 }))}
                   className={clsx(
                     'px-3 py-1.5 text-sm rounded-lg transition-colors',
-                    !filters.status || filters.status === 'all'
+                    !filters.status || (filters.status as any) === 'all'
                       ? 'bg-primary-100 text-primary-700 border border-primary-300'
                       : 'text-gray-700 border border-gray-300 hover:bg-gray-50'
                   )}

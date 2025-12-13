@@ -23,7 +23,7 @@ export default function MyAllowanceRequestsPage() {
 const { data: components = [], isLoading: componentsLoading, isError: componentsError } = useQuery<AllowanceComponent[]>({
   queryKey: ['payroll', 'components', 'allowance'],
   queryFn: async () => {
-    const response = await apiClient.get<ApiResponse<SalaryComponent[]>>(
+    const response = await apiClient.get<ApiResponse<AllowanceComponent[]>>(
       '/api/v1/payroll/components?type=earning&category=allowance&status=active&limit=200'
     );
     return response.data.data || [];

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageShell } from '../../../shared/components/PageShell';
 import { Spinner } from '../../../shared/components/Spinner';
@@ -55,17 +55,20 @@ export default function AdminProfilePage() {
       const response = await apiClient.get<ApiResponse<any>>(`/api/v1/employees/${me?.employeeId}`);
       return response.data.data;
     },
-    onSuccess: (emp) => {
-      setPersonalForm({
-        fullName: [emp?.firstName, emp?.lastName].filter(Boolean).join(' ') || '',
-        email: me?.email || '',
-        phone: emp?.phone || '',
-        designation: emp?.designation?.name || primaryRoleName || '',
-        department: emp?.department?.name || '',
-        location: [emp?.address?.city, emp?.address?.state, emp?.address?.country].filter(Boolean).join(', '),
-      });
-    },
   });
+
+  useEffect(() => {
+    if (employee) {
+      setPersonalForm({
+        fullName: [employee?.firstName, employee?.lastName].filter(Boolean).join(' ') || '',
+        email: me?.email || '',
+        phone: employee?.phone || '',
+        designation: employee?.designation?.name || primaryRoleName || '',
+        department: employee?.department?.name || '',
+        location: [employee?.address?.city, employee?.address?.state, employee?.address?.country].filter(Boolean).join(', '),
+      });
+    }
+  }, [employee, me?.email, primaryRoleName]);
 
   const { data: prefs, isLoading: loadingPrefs } = useQuery({
     queryKey: ['auth', 'me', 'notification-preferences'],

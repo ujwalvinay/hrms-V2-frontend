@@ -214,9 +214,9 @@ export default function MyLeavePage() {
   const statusBadgeVariant = (status: LeaveRequest['status']) => {
     switch (status) {
       case 'approved':
-        return 'success';
+        return 'active';
       case 'rejected':
-        return 'danger';
+        return 'error';
       case 'cancelled':
         return 'warning';
       default:

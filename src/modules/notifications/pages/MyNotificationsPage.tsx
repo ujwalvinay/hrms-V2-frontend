@@ -65,7 +65,7 @@ export default function MyNotificationsPage() {
         : [];
       return { data: list, pagination: res.data.pagination };
     },
-    keepPreviousData: true,
+    placeholderData: (previousData) => previousData,
     staleTime: 30 * 1000,
   });
 

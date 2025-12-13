@@ -20,6 +20,10 @@ interface PayrollSettings {
   ptAmount?: number;
   esiPercentage?: number;
   activeComponents?: string[];
+  overtimeEnabled?: boolean;
+  overtimeRateType?: 'multiplier' | 'fixed';
+  overtimeRate?: number;
+  standardHoursPerDay?: number;
   taxSlabs?: Array<{
     min: number;
     max?: number;
@@ -75,7 +79,7 @@ export default function PayrollSettingsPage() {
   };
 
   // Fetch settings
-  const { data: settings, isLoading, isError, error } = useQuery<PayrollSettings>({
+  const { data: settingsData, isLoading, isError, error } = useQuery<PayrollSettings | null>({
     queryKey: ['payroll', 'settings'],
     queryFn: async () => {
       try {
@@ -89,25 +93,26 @@ export default function PayrollSettingsPage() {
         throw err;
       }
     },
-    onSuccess: (data) => {
-      if (data) {
-        setFormData({
-          payCycle: data.payCycle || 'monthly',
-          cutOffDay: data.cutOffDay || 1,
-          defaultCurrency: data.defaultCurrency || 'INR',
-          pfPercentage: data.pfPercentage,
-          ptAmount: data.ptAmount,
-          esiPercentage: data.esiPercentage,
-          activeComponents: data.activeComponents || [],
-          overtimeEnabled: data.overtimeEnabled ?? false,
-          overtimeRateType: data.overtimeRateType || 'multiplier',
-          overtimeRate: data.overtimeRate ?? 1.5,
-          standardHoursPerDay: data.standardHoursPerDay ?? 8,
-        });
-      }
-    },
     retry: false, // Don't retry on 404
   });
+
+  useEffect(() => {
+    if (settingsData) {
+      setFormData({
+        payCycle: settingsData.payCycle || 'monthly',
+        cutOffDay: settingsData.cutOffDay || 1,
+        defaultCurrency: settingsData.defaultCurrency || 'INR',
+        pfPercentage: settingsData.pfPercentage,
+        ptAmount: settingsData.ptAmount,
+        esiPercentage: settingsData.esiPercentage,
+        activeComponents: settingsData.activeComponents || [],
+        overtimeEnabled: settingsData.overtimeEnabled ?? false,
+        overtimeRateType: settingsData.overtimeRateType || 'multiplier',
+        overtimeRate: settingsData.overtimeRate ?? 1.5,
+        standardHoursPerDay: settingsData.standardHoursPerDay ?? 8,
+      });
+    }
+  }, [settingsData]);
 
   // Fetch salary components
   const { data: componentsData } = useQuery<SalaryComponent[]>({

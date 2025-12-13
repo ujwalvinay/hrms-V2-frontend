@@ -121,7 +121,7 @@ export default function MyPerformancePage() {
     { id: 'tasks', label: 'Feedback tasks' },
   ];
 
-  const goalsOnTrack = goals.filter((g) => g.status === 'in-progress' || g.status === 'on-track').length;
+  const goalsOnTrack = goals.filter((g) => g.status === 'in-progress').length;
   const latestRating = reviews.find((r) => r.overallRating)?.overallRating;
   const pendingTasks = tasks.filter((t) => t.status === 'pending').length;
 

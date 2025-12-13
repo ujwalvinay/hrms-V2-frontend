@@ -327,10 +327,10 @@ export function ProfileAssetsTab({ employeeId, requestId }: Props) {
               <label className="block text-sm font-medium text-gray-700 mb-1">Reason</label>
               <p className="text-sm text-gray-900 whitespace-pre-wrap">{selectedRequest.reason || '—'}</p>
             </div>
-            {selectedRequest.reviewNotes && (
+            {(selectedRequest as any).reviewNotes && (
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Review Notes</label>
-                <p className="text-sm text-gray-900 whitespace-pre-wrap">{selectedRequest.reviewNotes}</p>
+                <p className="text-sm text-gray-900 whitespace-pre-wrap">{(selectedRequest as any).reviewNotes}</p>
               </div>
             )}
             <div className="flex justify-end">

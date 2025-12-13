@@ -13,6 +13,7 @@ import type {
   AttendanceRecord,
   AttendanceFilters,
   PaginatedAttendanceRecords,
+  PaginatedResponse,
 } from '../../../shared/types/attendance';
 
 export function AttendanceLogsPage() {

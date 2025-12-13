@@ -228,17 +228,17 @@ export function TicketDetailDrawer({ ticketId, isOpen, onClose, isEmployeeView =
                       <KeyValueList
                         items={[
                           {
-                            key: 'Name',
+                            label: 'Name',
                             value: employee && 'firstName' in employee
                               ? `${employee.firstName} ${employee.lastName}`
                               : 'N/A',
                           },
                           {
-                            key: 'Employee Code',
+                            label: 'Employee Code',
                             value: employee && 'employeeCode' in employee ? employee.employeeCode : 'N/A',
                           },
                           {
-                            key: 'Department',
+                            label: 'Department',
                             value:
                               employee && 'department' in employee && employee.department
                                 ? typeof employee.department === 'object'
@@ -247,7 +247,7 @@ export function TicketDetailDrawer({ ticketId, isOpen, onClose, isEmployeeView =
                                 : 'N/A',
                           },
                           {
-                            key: 'Category',
+                            label: 'Category',
                             value: category && 'name' in category ? `${category.name} - ${category.relatedModule}` : 'N/A',
                           },
                         ]}
@@ -260,15 +260,15 @@ export function TicketDetailDrawer({ ticketId, isOpen, onClose, isEmployeeView =
                 <InfoCard title="Ticket Information">
                   <KeyValueList
                     items={[
-                      { key: 'Created', value: formatDate(ticket.createdAt) },
-                      { key: 'Last Updated', value: formatDate(ticket.updatedAt) },
-                      { key: 'Assigned To', value: getAssignee(ticket) },
-                      { key: 'SLA Due', value: ticket.slaDueAt ? formatDate(ticket.slaDueAt) : 'N/A' },
+                      { label: 'Created', value: formatDate(ticket.createdAt) },
+                      { label: 'Last Updated', value: formatDate(ticket.updatedAt) },
+                      { label: 'Assigned To', value: getAssignee(ticket) },
+                      { label: 'SLA Due', value: ticket.slaDueAt ? formatDate(ticket.slaDueAt) : 'N/A' },
                       {
-                        key: 'First Response',
+                        label: 'First Response',
                         value: ticket.firstResponseAt ? formatDate(ticket.firstResponseAt) : 'Pending',
                       },
-                      { key: 'Resolved', value: ticket.resolvedAt ? formatDate(ticket.resolvedAt) : 'N/A' },
+                      { label: 'Resolved', value: ticket.resolvedAt ? formatDate(ticket.resolvedAt) : 'N/A' },
                     ]}
                   />
                 </InfoCard>

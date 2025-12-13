@@ -129,7 +129,15 @@ const {
     if (!candidates.length) {
       // If weekend with no record, mark as weekoff
       if (date.getDay() === 0 || date.getDay() === 6) {
-        return { employeeId: '', date: date.toISOString(), status: 'weekoff', source: 'web', isOvertime: false } as AttendanceRecord;
+        return {
+          _id: '',
+          employeeId: '',
+          date: date.toISOString(),
+          status: 'weekoff',
+          source: 'web',
+          createdAt: date.toISOString(),
+          updatedAt: date.toISOString(),
+        } as AttendanceRecord;
       }
       return null;
     }

@@ -344,11 +344,11 @@ export default function HolidaysPage() {
                 onClick={() => upsertMutation.mutate()}
                 className={clsx(
                   'px-4 py-2 text-sm text-white rounded-md',
-                  upsertMutation.isLoading ? 'bg-primary-400' : 'bg-primary-600 hover:bg-primary-700'
+                  upsertMutation.isPending ? 'bg-primary-400' : 'bg-primary-600 hover:bg-primary-700'
                 )}
-                disabled={upsertMutation.isLoading}
+                disabled={upsertMutation.isPending}
               >
-                {upsertMutation.isLoading ? 'Saving...' : 'Save'}
+                {upsertMutation.isPending ? 'Saving...' : 'Save'}
               </button>
             </div>
             {upsertMutation.isError && (

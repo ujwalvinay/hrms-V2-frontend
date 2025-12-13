@@ -566,10 +566,10 @@ function JobListingsPage() {
             ) : viewMode === 'cards-table' ? (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4">
                 {jobs.map((job) => (
+                  <div key={job._id} onClick={() => handleRowClick(job)} className="cursor-pointer">
                   <InfoCard
-                    key={job._id}
-                    className="cursor-pointer hover:shadow-md transition-shadow"
-                    onClick={() => handleRowClick(job)}
+                    title=""
+                    className="hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex-1">
@@ -630,6 +630,7 @@ function JobListingsPage() {
                       </div>
                     </div>
                   </InfoCard>
+                  </div>
                 ))}
                 {jobs.length === 0 && (
                   <div className="col-span-2 p-12 text-center text-gray-500">No job openings found</div>

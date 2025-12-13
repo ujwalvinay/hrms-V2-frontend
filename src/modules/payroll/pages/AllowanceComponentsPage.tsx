@@ -203,8 +203,8 @@ export default function AllowanceComponentsPage() {
                       <td className="px-3 py-2 text-gray-900">{c.status}</td>
                       <td className="px-3 py-2 text-right">
                         <button
-                          onClick={() =>
-                            setEditing(c) ||
+                          onClick={() => {
+                            setEditing(c);
                             setForm({
                               name: c.name,
                               code: c.code,
@@ -213,8 +213,8 @@ export default function AllowanceComponentsPage() {
                               percentage: (c as any).percentage?.toString() || '',
                               baseComponent: (c as any).baseComponent || '',
                               status: (c as any).status || 'active',
-                            })
-                          }
+                            });
+                          }}
                           className="text-sm text-primary-600 hover:text-primary-800 font-medium"
                         >
                           Edit

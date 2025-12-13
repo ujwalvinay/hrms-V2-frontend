@@ -119,11 +119,11 @@ export function PayslipDetailPage() {
           <InfoCard title="Employee Details">
             <KeyValueList
               items={[
-                { key: 'Employee', value: `${employeeName} - ${employeeCode}` },
-                { key: 'Pay Period', value: `${formatDate(payslip.periodStart)} - ${formatDate(payslip.periodEnd)}` },
-                { key: 'Pay Month', value: formatMonth(payslip.payMonth) },
-                { key: 'Payable Days', value: `${payslip.payableDays} days` },
-                { key: 'Status', value: <StatusBadge status={payslip.status.charAt(0).toUpperCase() + payslip.status.slice(1)} variant={payslip.status === 'paid' ? 'active' : payslip.status === 'approved' ? 'info' : 'warning'} /> },
+                { label: 'Employee', value: `${employeeName} - ${employeeCode}` },
+                { label: 'Pay Period', value: `${formatDate(payslip.periodStart)} - ${formatDate(payslip.periodEnd)}` },
+                { label: 'Pay Month', value: formatMonth(payslip.payMonth) },
+                { label: 'Payable Days', value: `${payslip.payableDays} days` },
+                { label: 'Status', value: <StatusBadge status={payslip.status.charAt(0).toUpperCase() + payslip.status.slice(1)} variant={payslip.status === 'paid' ? 'active' : payslip.status === 'approved' ? 'info' : 'warning'} /> },
               ]}
             />
           </InfoCard>
@@ -244,10 +244,10 @@ export function PayslipDetailPage() {
             <InfoCard title="Payment Details">
               <KeyValueList
                 items={[
-                  { key: 'Payment Mode', value: payslip.paymentMode.replace('-', ' ').replace(/\b\w/g, (l) => l.toUpperCase()) },
-                  { key: 'Bank', value: payslip.bankDetails.bankName || 'N/A' },
-                  { key: 'Account Number', value: payslip.bankDetails.accountNumber ? `****${payslip.bankDetails.accountNumber.slice(-4)}` : 'N/A' },
-                  { key: 'IFSC Code', value: payslip.bankDetails.ifscCode || 'N/A' },
+                  { label: 'Payment Mode', value: payslip.paymentMode.replace('-', ' ').replace(/\b\w/g, (l) => l.toUpperCase()) },
+                  { label: 'Bank', value: payslip.bankDetails.bankName || 'N/A' },
+                  { label: 'Account Number', value: payslip.bankDetails.accountNumber ? `****${payslip.bankDetails.accountNumber.slice(-4)}` : 'N/A' },
+                  { label: 'IFSC Code', value: payslip.bankDetails.ifscCode || 'N/A' },
                 ]}
               />
             </InfoCard>

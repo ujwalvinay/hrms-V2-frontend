@@ -255,12 +255,14 @@ function JobDetailPage() {
                 { key: 'hired', label: 'Hired' },
                 { key: 'rejected', label: 'Rejected' },
               ].map(({ key, label }) => (
-                <InfoCard key={key} title={label} className="cursor-pointer hover:shadow-md" onClick={() => {
+                <div key={key} onClick={() => {
                   setActiveTab('candidates');
                   setCandidateFilters((prev) => ({ ...prev, currentStage: key as ApplicationStage, page: 1 }));
                 }}>
-                  <p className="text-2xl font-bold text-gray-900">{pipelineStats[key as keyof typeof pipelineStats] || 0}</p>
-                </InfoCard>
+                  <InfoCard title={label} className="cursor-pointer hover:shadow-md">
+                    <p className="text-2xl font-bold text-gray-900">{pipelineStats[key as keyof typeof pipelineStats] || 0}</p>
+                  </InfoCard>
+                </div>
               ))}
             </div>
 
